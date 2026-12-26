@@ -12,7 +12,10 @@ Prodi Teknik Informatika, Fakultas Teknik, Universitas Pahlawan Tuanku Tambusai 
 | P03 — Enkapsulasi: property, setter, objek nilai `Alamat` | Sabtu, 24 Oktober 2026 | Jumat, 30 Oktober 2026, pukul 23.59 WIB (sudah lewat) |
 | P04 — Milik kelas dan milik objek: konstanta, `classmethod`, `staticmethod` | Sabtu, 31 Oktober 2026 | Jumat, 6 November 2026, pukul 23.59 WIB (sudah lewat) |
 | P05 — Relasi antar kelas: asosiasi, agregasi, komposisi, diagram kelas | Sabtu, 7 November 2026 | Jumat, 13 November 2026, pukul 23.59 WIB (sudah lewat) |
-| P06 — Pewarisan: hierarki `AlatTani`, `super()`, `__str__`/`__repr__`/`__eq__`/`__hash__` | Sabtu, 14 November 2026 | **Jumat, 20 November 2026, pukul 23.59 WIB** |
+| P06 — Pewarisan: hierarki `AlatTani`, `super()`, `__str__`/`__repr__`/`__eq__`/`__hash__` | Sabtu, 14 November 2026 | Jumat, 20 November 2026, pukul 23.59 WIB (sudah lewat) |
+| P07 — Polimorfisme: pewarisan, duck typing, `match`, `singledispatch` | Sabtu, 26 Desember 2026 | **Sabtu, 2 Januari 2027, pukul 23.59 WIB** |
+| P09 — Abstraksi: `abc.ABC`, `typing.Protocol`, `Enum` | Minggu, 3 Januari 2027 | **Sabtu, 9 Januari 2027, pukul 23.59 WIB** |
+| P10 — Eksepsi: hierarki galat sendiri, `raise ... from`, context manager | Minggu, 10 Januari 2027 | **Sabtu, 16 Januari 2027, pukul 23.59 WIB** |
 
 **P05** dikerjakan per orang di `P05/tugas/NAMA_LENGKAP-NIM/`, rinciannya di `P05/materi/Panduan-Praktikum-P05.pdf`:
 kelas `Sewa` dan `BarisSewa` (komposisi, `BarisSewa` menyimpan salinan kode, nama, dan tarif alat), property `baris`
@@ -31,6 +34,46 @@ Hapus `lupa_super.py` dan `eq_tanpa_hash.py` sebelum commit.
 Kampar, satu induk dan tiga turunan dengan pola penimpaan berbeda, induk menulis keempat method khusus dengan
 perbandingan berdasar atribut identitas, minimal dua belas uji dengan empat penolakan dan satu uji kunci dict. Tambahkan
 juga `dari_baris_csv` pada `PompaAir` dan `Perontok`. Tanda versi `p06-tugas2`; tenggat sama dengan P06.
+
+**P07** dikerjakan per orang di `P07/tugas/NAMA_LENGKAP-NIM/`, rinciannya di `P07/materi/Panduan-Praktikum-P07.pdf`:
+kelas `DaftarHarga` yang memproses berbagai `AlatTani` tanpa satu pun `isinstance`, `type()`, atau nama kelas turunan,
+penerjemah perintah konsol dengan `match` (minimal satu penjaga `if` dan satu `*_`), `format_nilai.py` dengan
+`singledispatch` untuk minimal tiga tipe bawaan, uji yang membuat jenis alat baru di dalam badan ujinya sendiri, minimal
+73 fungsi uji. Gerbang memakai profil `p07`; tanda versi `p07`. Hapus `rantai_if.py` dan `bebek_rapuh.py` sebelum commit.
+
+**P07 berisi Tugas 3 (individu)** yang dinilai terpisah (Panduan P07 bagian 7): kelas `PenyusunLaporan` untuk hierarki
+`Pegawai` dari Tugas 2 (rekap penghasilan, tertinggi, terendah, total; tanpa `isinstance`/`type()`/`match` atas nama
+kelasmu), satu uji yang membuat jenis pegawai keempat di dalam badan ujinya sendiri, penerjemah perintah konsol minimal
+lima cabang, satu fungsi `singledispatch` untuk tiga tipe bawaan, minimal lima belas uji dengan lima penolakan. Tanda
+versi `p07-tugas3`; tenggat sama dengan P07.
+
+**P09** dikerjakan per orang di `P09/tugas/NAMA_LENGKAP-NIM/`, rinciannya di `P09/materi/Panduan-Praktikum-P09.pdf`:
+`AlatTani` menjadi kelas abstrak (`abc.ABC`, minimal dua `@abstractmethod`) dan rumus biaya sewa hanya ada di induk
+tanpa ditimpa turunan (keenam angka acuan sebelum dan sesudah penataan ulang harus sama), kontrak `Sewaan` berupa
+`Protocol` yang dipakai sebagai tipe pada `DaftarHarga` dengan satu kelas bukan turunan yang ikut masuk, dan
+`StatusSewa` berupa `Enum` (transaksi selesai menolak penambahan alat). Gerbang memakai profil `p09`; tanda versi `p09`.
+Hapus `lupa_abstrak.py` dan `kontrak_kebetulan.py` sebelum commit.
+
+**Penugasan terstruktur P09** (Panduan P09 bagian 7) dikerjakan pada **proyek kelompok** sebagai persiapan Milestone 2
+(dikumpulkan pada Pertemuan 11): satu kelas abstrak dengan `@abstractmethod` yang berbeda isinya di tiap turunan, satu
+`Protocol` yang dipakai sebagai tipe beserta satu kelas bukan turunan yang memenuhinya, satu atribut teks terbatas yang
+diganti `Enum` beserta method-nya, minimal enam uji baru, dan berkas `KEPUTUSAN.md` (alasan ABC atau Protocol). Tanda
+versi `p09-tugas`; tenggat sama dengan P09.
+
+**P10** dikerjakan per orang di `P10/tugas/NAMA_LENGKAP-NIM/`, rinciannya di `P10/materi/Panduan-Praktikum-P10.pdf`:
+hierarki `SipalaError` (satu induk, dua cabang, sembilan turunan; `DataTidakValid` juga mewarisi `ValueError`,
+`AturanUsahaDilanggar` tidak), tidak ada lagi `raise ValueError` di `src/model`, `baca_rupiah` memakai `raise ... from`
+dengan `__cause__` teruji, context manager transaksi yang mengembalikan keadaan semula lalu melempar ulang galatnya, dan
+uji yang memisahkan kedua cabang saat ditangkap. Gerbang memakai profil `p10`; tanda versi `p10`. Hapus
+`menelan_galat.py` dan `urutan_terbalik.py` sebelum commit.
+
+**P10 berisi Tugas 4 (individu)** yang dinilai terpisah (Panduan P10 bagian 7): perkuat kelas `Kios` dari Tugas 1 dengan
+hierarki galat dua cabang (minimal satu induk dan lima turunan; cabang data juga mewarisi `ValueError`), minimal satu
+`raise ... from`, satu context manager yang mencegah pekerjaan setengah jadi, satu fungsi penerjemah galat menjadi kalimat
+untuk pemilik kios (cabang dari khusus ke umum), minimal dua belas uji (enam jenis galat, satu `__cause__`, satu
+pembatalan menyeluruh). Tanda versi `p10-tugas4`; tenggat sama dengan P10.
+
+P08 (UTS) tidak dipakai di repo ini; materi langsung berlanjut ke P09.
 
 **Proyek kelompok dimulai di P05** (Panduan P05 bagian 7): kelompok tiga sampai empat orang, mitra nyata di Kampar atau
 sekitarnya, bukan kasus UPJA atau penyewaan alat pertanian, dan kasus wajib disetujui dosen. Milestone 1 dikumpulkan di
@@ -90,6 +133,15 @@ P05/
 P06/
 ├── materi/                     Panduan, LKM, README, periksa_pbo.py, pyproject.toml, lupa_super.py, eq_tanpa_hash.py
 └── tugas/NAMA_LENGKAP-NIM/     src/, tests/, periksa_pbo.py, pyproject.toml, AI_USAGE.md, LKM-P06.pdf (Tugas 2 Pegawai ikut di sini)
+P07/
+├── materi/                     Panduan, LKM, README, periksa_pbo.py, pyproject.toml, rantai_if.py, bebek_rapuh.py
+└── tugas/NAMA_LENGKAP-NIM/     src/, tests/, periksa_pbo.py, pyproject.toml, AI_USAGE.md, LKM-P07.pdf (Tugas 3 ikut di sini)
+P09/
+├── materi/                     Panduan, LKM, README, periksa_pbo.py, pyproject.toml, lupa_abstrak.py, kontrak_kebetulan.py
+└── tugas/NAMA_LENGKAP-NIM/     src/, tests/, periksa_pbo.py, pyproject.toml, AI_USAGE.md, LKM-P09.pdf
+P10/
+├── materi/                     Panduan, LKM, README, periksa_pbo.py, pyproject.toml, menelan_galat.py, urutan_terbalik.py
+└── tugas/NAMA_LENGKAP-NIM/     src/, tests/, periksa_pbo.py, pyproject.toml, AI_USAGE.md, LKM-P10.pdf (Tugas 4 Kios ikut di sini)
 ```
 
 ## Cara mengumpulkan tugas
