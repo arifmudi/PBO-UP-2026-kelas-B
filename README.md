@@ -14,8 +14,8 @@ Prodi Teknik Informatika, Fakultas Teknik, Universitas Pahlawan Tuanku Tambusai 
 | P05 — Relasi antar kelas: asosiasi, agregasi, komposisi, diagram kelas | Sabtu, 7 November 2026 | Jumat, 13 November 2026, pukul 23.59 WIB (sudah lewat) |
 | P06 — Pewarisan: hierarki `AlatTani`, `super()`, `__str__`/`__repr__`/`__eq__`/`__hash__` | Sabtu, 14 November 2026 | Jumat, 20 November 2026, pukul 23.59 WIB (sudah lewat) |
 | P07 — Polimorfisme: pewarisan, duck typing, `match`, `singledispatch` | Sabtu, 26 Desember 2026 | **Sabtu, 2 Januari 2027, pukul 23.59 WIB** |
-| P09 — Abstraksi: `abc.ABC`, `typing.Protocol`, `Enum` | Minggu, 3 Januari 2027 | **Sabtu, 9 Januari 2027, pukul 23.59 WIB** |
-| P10 — Eksepsi: hierarki galat sendiri, `raise ... from`, context manager | Minggu, 10 Januari 2027 | **Sabtu, 16 Januari 2027, pukul 23.59 WIB** |
+| P09 — Abstraksi: `abc.ABC`, `typing.Protocol`, `Enum` | Sabtu, 26 Desember 2026 | **Sabtu, 2 Januari 2027, pukul 23.59 WIB** |
+| P10 — Eksepsi: hierarki galat sendiri, `raise ... from`, context manager | Sabtu, 26 Desember 2026 | **Sabtu, 2 Januari 2027, pukul 23.59 WIB** |
 
 **P05** dikerjakan per orang di `P05/tugas/NAMA_LENGKAP-NIM/`, rinciannya di `P05/materi/Panduan-Praktikum-P05.pdf`:
 kelas `Sewa` dan `BarisSewa` (komposisi, `BarisSewa` menyimpan salinan kode, nama, dan tarif alat), property `baris`
@@ -74,6 +74,9 @@ untuk pemilik kios (cabang dari khusus ke umum), minimal dua belas uji (enam jen
 pembatalan menyeluruh). Tanda versi `p10-tugas4`; tenggat sama dengan P10.
 
 P08 (UTS) tidak dipakai di repo ini; materi langsung berlanjut ke P09.
+
+**P07, P09, dan P10 dikerjakan bersamaan** dan semuanya dikumpulkan paling lambat **Sabtu, 2 Januari 2027, pukul 23.59 WIB**
+(satu PR per pertemuan). Kerjakan berurutan P07 → P09 → P10, karena tiap pertemuan melanjutkan kode pertemuan sebelumnya.
 
 **Proyek kelompok dimulai di P05** (Panduan P05 bagian 7): kelompok tiga sampai empat orang, mitra nyata di Kampar atau
 sekitarnya, bukan kasus UPJA atau penyewaan alat pertanian, dan kasus wajib disetujui dosen. Milestone 1 dikumpulkan di
